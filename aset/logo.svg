@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo Craft">
+  <rect width="512" height="512" rx="112" fill="#F5D3C8"/>
+  <path d="M138 202 C138 192 146 186 156 186 L246 186 C252 186 256 190 256 196 C256 190 260 186 266 186 L356 186 C366 186 374 192 374 202 L374 328 C374 336 368 342 358 342 L272 342 C263 342 258 347 256 352 C254 347 249 342 240 342 L154 342 C144 342 138 336 138 328 Z" fill="#DDA3B2" stroke="#463F3A" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M150 188 C150 180 156 174 165 174 L238 174 C248 174 256 181 256 191 L256 335 C256 326 247 321 236 321 L163 321 C155 321 150 316 150 308 Z" fill="#FFF9F6" stroke="#463F3A" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M362 188 C362 180 356 174 347 174 L274 174 C264 174 256 181 256 191 L256 335 C256 326 265 321 276 321 L349 321 C357 321 362 316 362 308 Z" fill="#FFF9F6" stroke="#463F3A" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M178 225 Q199 222 220 227" fill="none" stroke="#463F3A" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M178 253 Q196 250 214 254" fill="none" stroke="#463F3A" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M302 204 L302 258 L320 245 L338 258 L338 204 Z" fill="#DDA3B2" stroke="#463F3A" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="320" cy="184" r="29" fill="#FFF9F6" stroke="#463F3A" stroke-width="7.5"/>
+  <polygon points="320,170 332,184 320,198 308,184" fill="#DDA3B2"/>
+</svg>

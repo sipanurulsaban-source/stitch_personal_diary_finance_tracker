@@ -1,0 +1,233 @@
+.craft-main-background {
+  background: #FFF5F5;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.craft-mobile-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0E6E1;
+}
+
+.craft-mobile-hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #4A4A4A;
+}
+
+.craft-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100dvh;
+  width: 280px;
+  max-width: 80vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 16px;
+  background: #FFFFFF;
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  transform: translateX(-100%);
+  transition: transform 300ms ease-out;
+  overflow-y: auto;
+}
+
+.craft-mobile-drawer.craft-mobile-drawer-open {
+  transform: translateX(0);
+}
+
+.craft-mobile-drawer {
+  z-index: 999;
+}
+
+.craft-mobile-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 49px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F0E6E1;
+}
+
+.craft-mobile-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.craft-mobile-drawer-brand-name {
+  font-family: "Lora", serif;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #4A4A4A;
+}
+
+.craft-mobile-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9999px;
+  background: #FFF5F5;
+  color: #4A4A4A;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.craft-mobile-drawer-menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+}
+
+.craft-mobile-drawer-menu a {
+  border-radius: 9999px;
+  padding: 12px 16px;
+  color: #685B5D;
+  text-decoration: none;
+}
+
+.craft-mobile-drawer-menu a.craft-mobile-menu-active {
+  background: #F5D3C8;
+  color: #4A4A4A;
+}
+
+.craft-mobile-drawer-footer {
+  border-top: 1px solid #F0E6E1;
+  padding-top: 12px;
+}
+
+.craft-mobile-drawer-footer button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 12px 16px;
+  background: transparent;
+  color: #685B5D;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.craft-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  display: none;
+  background: rgba(45, 36, 32, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.craft-mobile-backdrop.craft-mobile-backdrop-open {
+  display: block;
+}
+
+.craft-sidebar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 260px;
+  max-width: 260px;
+  flex: 0 0 260px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: 32px;
+}
+
+.craft-mobile-nav {
+  display: flex;
+}
+
+.craft-desktop-shell {
+  display: flex;
+  flex: 1;
+  flex-basis: 0;
+  min-width: 0;
+  width: auto;
+  margin-left: 0;
+}
+
+.craft-white-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EAE0E0;
+}
+
+.craft-settings-main {
+  width: 100%;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.craft-settings-grid {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .craft-mobile-header,
+  .craft-mobile-drawer,
+  .craft-mobile-backdrop,
+  .craft-mobile-nav {
+    display: none !important;
+  }
+
+  .craft-sidebar {
+    display: flex;
+  }
+
+  .craft-mobile-nav {
+    display: none;
+  }
+
+  .craft-desktop-shell {
+    width: calc(100% - 260px);
+    max-width: calc(100% - 260px);
+    margin-left: 260px;
+  }
+
+  .craft-settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

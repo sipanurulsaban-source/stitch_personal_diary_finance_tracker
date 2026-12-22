@@ -1,0 +1,77 @@
+<body class="craft-main-background overflow-x-hidden pb-24 md:pb-8 text-light-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <?php require __DIR__ . '/../../komponen/sidebar-desktop.php'; ?>
+  <div class="craft-desktop-shell min-h-[1024px] flex flex-col md:pt-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-lg" style="padding-top:32px;">
+      <!-- Page Header + Month Picker -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Rekap Keuangan Bulanan</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Ringkasan pemasukan, pengeluaran, dan sisa saldo per bulan.</p>
+        </div>
+        <select id="recap-month-select" aria-label="Pilih bulan" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 pr-9 pl-4 font-body text-label-lg text-light-on-surface" style="padding:8px 36px 8px 16px;">
+          <?php
+          $monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+          $currentMonth = new DateTimeImmutable('first day of this month', new DateTimeZone('Asia/Jakarta'));
+          for ($i = 0; $i < 12; $i++) {
+              $monthDate = $currentMonth->modify("-{$i} month");
+              $monthValue = $monthDate->format('Y-m');
+              $monthLabel = $monthNames[(int) $monthDate->format('n') - 1] . ' ' . $monthDate->format('Y');
+              echo '<option value="' . htmlspecialchars($monthValue) . '"' . ($i === 0 ? ' selected' : '') . '>' . htmlspecialchars($monthLabel) . '</option>';
+          }
+          ?>
+        </select>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <article class="craft-white-card rounded-lg p-6 flex flex-col gap-1.5">
+          <span class="font-body text-label-lg text-on-income-container" data-design-text-token="label-lg">Total Pemasukan</span>
+          <span id="recap-income" class="font-mono text-headline-lg text-income tabular-nums" data-design-text-token="headline-lg">Rp 0</span>
+          <span id="recap-income-count" class="font-body text-label-sm text-on-income-container">0 transaksi masuk bulan ini</span>
+        </article>
+
+        <article class="craft-white-card rounded-lg p-6 flex flex-col gap-1.5">
+          <span class="font-body text-label-lg text-on-expense-container" data-design-text-token="label-lg">Total Pengeluaran</span>
+          <span id="recap-expense" class="font-mono text-headline-lg text-expense tabular-nums" data-design-text-token="headline-lg">Rp 0</span>
+          <span id="recap-expense-count" class="font-body text-label-sm text-on-expense-container">0 transaksi keluar bulan ini</span>
+        </article>
+
+        <article class="craft-white-card rounded-lg p-6 flex flex-col gap-1.5">
+          <span class="font-body text-label-lg text-light-on-secondary-container" data-design-text-token="label-lg">Sisa Saldo</span>
+          <span id="recap-balance" class="font-mono text-headline-lg text-light-on-secondary-container tabular-nums" data-design-text-token="headline-lg">Rp 0</span>
+          <span id="recap-balance-percent" class="font-body text-label-sm text-light-on-secondary-container">0% dari pemasukan tersimpan</span>
+        </article>
+      </section>
+
+      <!-- Weekly Breakdown & Transactions -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <article class="col-span-12 lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Arus Kas per Minggu</h3>
+          <div id="weekly-cashflow-list" class="flex flex-col gap-4"></div>
+        </article>
+
+        <article class="col-span-12 lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Daftar Semua Transaksi</h3>
+            <div class="flex items-center gap-2">
+              <button type="button" class="fin-filter-btn px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm" data-fin-filter="all">Semua</button>
+              <button type="button" class="fin-filter-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-sm" data-fin-filter="income">Pemasukan</button>
+              <button type="button" class="fin-filter-btn px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-sm" data-fin-filter="expense">Pengeluaran</button>
+            </div>
+          </header>
+
+          <ul id="finance-recap-list" class="flex flex-col divide-y divide-light-outline-variant"></ul>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  
+
+
+<?php require __DIR__ . '/../../komponen/footer-credit.php'; ?>
+<script src="/stitch_personal_diary_finance_tracker/aset/js/rekap-keuangan.js"></script>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+</body>
+</html>

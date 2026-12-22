@@ -1,0 +1,37 @@
+{
+  "name": "Craft — Diary Harian & Catatan Keuangan",
+  "short_name": "Craft",
+  "description": "Diary harian, keuangan, habit, dan to-do list dalam satu aplikasi.",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF7F4",
+  "theme_color": "#F5D3C8",
+  "icons": [
+    {
+      "src": "aset/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "aset/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "aset/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "aset/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<body class="craft-main-background overflow-x-hidden pb-24 md:pb-8 text-light-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <?php require __DIR__ . '/../../komponen/sidebar-desktop.php'; ?>
+  <div class="craft-desktop-shell min-h-[1024px] flex flex-col md:pt-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Main 12-Column Grid Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto grid-cols-1 px-4 py-4 lg:px-8 lg:py-8 lg:grid" style="padding-top:32px;">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6 items-start">
+
+        <!-- LEFT 7 COLUMNS: Daily Prompt + Diary Form + Search & Entries -->
+        <section class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg" aria-label="Area Menulis Diary">
+
+          <!-- 1. Daily Prompt (Pemantik Ide) -->
+          <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="craft-white-card rounded-lg p-6 flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">lightbulb</span>
+                <span class="font-body text-label-lg text-light-on-secondary-container" data-design-text-token="label-lg">Pemantik Ide Hari Ini</span>
+              </div>
+              <button id="btn-shuffle-prompt" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Acak pertanyaan pemantik" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shuffle</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Acak Pertanyaan</span>
+              </button>
+            </header>
+            <div>
+              <p id="daily-prompt-text" class="font-headline text-headline-md text-light-on-secondary-container text-balance" data-design-text-token="headline-md">
+                Hal kecil apa hari ini yang membuatmu tersenyum tanpa sadar?
+              </p>
+            </div>
+          </article>
+
+          <!-- 2. Form Tulis Diary & Label (#tag) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tulis Cerita Hari Ini</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Otomatis terisi hari ini</span>
+            </header>
+
+            <form id="diary-form" class="flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <!-- Judul -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="sm:col-span-8 flex flex-col gap-1.5">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Judul Cerita</span>
+                  <input id="diary-title" type="text" required placeholder="Contoh: Kopi sore setelah deadline beres" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+
+                <!-- Tanggal Otomatis -->
+                <label class="sm:col-span-4 flex flex-col gap-1.5">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tanggal</span>
+                  <input id="diary-date" type="date" required value="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Isi Tulisan -->
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Isi Tulisan</span>
+                <textarea id="diary-content" rows="4" required placeholder="Ceritakan harimu di sini... bebas, jujur, tanpa perlu terburu-buru." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none"></textarea>
+              </label>
+
+              <!-- Kolom Khusus Label (#tag) -->
+              <div class="flex flex-col gap-2">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Label Tagar (#tag)</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3.5 text-[18px] text-light-on-surface-variant pointer-events-none" aria-hidden="true">tag</span>
+                    <input id="diary-tags" type="text" placeholder="Pisahkan dengan spasi atau koma, misal: #kerja #syukur" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:font-body placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                  </div>
+                </label>
+                <div id="quick-tag-list" class="flex flex-wrap items-center gap-2">
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Saran cepat:</span>
+                  <button type="button" data-quick-tag="#kerja" class="quick-tag-btn inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm hover:bg-light-primary-container transition-colors duration-state-change">#kerja</button>
+                  <button type="button" data-quick-tag="#liburan" class="quick-tag-btn inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm hover:bg-light-primary-container transition-colors duration-state-change">#liburan</button>
+                  <button type="button" data-quick-tag="#keluarga" class="quick-tag-btn inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm hover:bg-light-primary-container transition-colors duration-state-change">#keluarga</button>
+                  <button type="button" data-quick-tag="#syukur" class="quick-tag-btn inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm hover:bg-light-primary-container transition-colors duration-state-change">#syukur</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-1">
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body hover:opacity-90 active:scale-[0.98] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+                  <span class="text-label-lg" data-design-text-token="label-lg">Simpan Cerita</span>
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <!-- 3. Search & Filter Tagar + Daftar Cerita -->
+          <section class="flex flex-col gap-4" aria-label="Daftar Cerita Diary">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Arsip Cerita</h2>
+              <!-- Kolom Pencarian Tagar -->
+              <div class="relative flex items-center w-full sm:w-72">
+                <span class="material-symbols-outlined absolute left-3.5 text-[20px] text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-tag-input" type="search" placeholder="Cari cerita berdasarkan #tag..." aria-label="Cari cerita berdasarkan tagar" class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Filter Tag Chips -->
+            <div id="filter-chips-row" class="flex flex-wrap items-center gap-2">
+              <button data-filter-tag="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">#semua</span>
+              </button>
+              <button data-filter-tag="#kerja" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">#kerja</span>
+              </button>
+              <button data-filter-tag="#liburan" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">#liburan</span>
+              </button>
+              <button data-filter-tag="#syukur" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="filter-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">#syukur</span>
+              </button>
+            </div>
+
+            <!-- Diary Entries List -->
+            <div id="diary-entries-list" class="flex flex-col gap-4">
+              <article class="diary-entry bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-3" data-tags="#kerja #syukur">
+                <header class="flex items-baseline justify-between gap-4">
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hello! Belum ada cerita hari ini 👋</h3>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm"><?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('j M Y')) ?></span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                  Tulis ceritamu di kolom atas untuk mulai mengisi diary Craft.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">#kerja</span>
+                  <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">#syukur</span>
+                </div>
+              </article>
+
+              
+            </div>
+          </section>
+        </section>
+
+        <!-- RIGHT 5 COLUMNS: Pencatatan Keuangan & Tanggal -->
+        <aside class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg" aria-label="Pencatatan Keuangan Harian">
+
+          <!-- To-Do List Harian -->
+          <article class="craft-white-card rounded-xl p-6 flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[22px] text-[#715954]" aria-hidden="true">task_alt</span>
+                <h2 class="font-headline text-headline-md text-[#4A3F38]" data-design-text-token="headline-md">To-Do List Hari Ini</h2>
+              </div>
+              <span id="todo-progress" class="font-mono text-mono-sm text-[#715954] tabular-nums" data-design-text-token="mono-sm">0/0 Selesai</span>
+            </header>
+
+            <form id="todo-form" class="flex flex-col gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-[#4A3F38]" data-design-text-token="label-sm">Tanggal tugas</span>
+                <input id="todo-date" type="date" required class="w-full rounded-md border border-[#E0CDB7] bg-[#FFF9F1] px-3 py-2 font-mono text-mono-sm text-[#4A3F38] tabular-nums focus:border-[#715954] focus:ring-2 focus:ring-[#F2DDD2] focus:outline-none">
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="todo-task" type="text" maxlength="255" required placeholder="Tambah tugas baru..." class="min-w-0 flex-1 rounded-full border border-[#E0CDB7] bg-[#FFF9F1] px-4 py-2.5 font-body text-body-md text-[#4A3F38] placeholder:text-[#8B7C72] focus:border-[#715954] focus:ring-2 focus:ring-[#F2DDD2] focus:outline-none">
+                <button type="submit" aria-label="Tambah tugas" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#715954] text-white hover:opacity-90 transition-colors">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </form>
+
+            <ul id="todo-list" class="flex flex-col gap-2" aria-label="Daftar tugas harian"></ul>
+          </article>
+
+          <!-- Habit Harian -->
+          <article class="craft-white-card rounded-xl p-6 flex flex-col gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">check_circle</span>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Habit Harian</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Hari ini</span>
+            </header>
+            <div id="habit-list" class="flex flex-col gap-2"></div>
+            <form id="habit-form" class="flex items-center gap-2 border-t border-light-outline-variant pt-3">
+              <input id="habit-name" type="text" maxlength="100" required placeholder="Tambah habit baru..." class="min-w-0 flex-1 rounded-full border border-light-outline-variant px-3.5 py-2 text-body-md">
+              <button type="submit" aria-label="Tambah habit" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </form>
+          </article>
+
+          <!-- Keuangan: Ringkasan, Form, dan Riwayat -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">account_balance_wallet</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Keuangan</h2>
+              </div>
+              <span id="finance-month-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"><?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('M Y')) ?></span>
+            </header>
+
+            <!-- Sisa Saldo Highlight -->
+            <div class="bg-light-surface-container rounded-md p-4 flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-secondary-container" data-design-text-token="label-sm">Sisa Saldo</span>
+              <span id="summary-balance" class="font-mono text-headline-lg text-light-on-secondary-container tabular-nums" data-design-text-token="headline-lg">Rp 2.345.000</span>
+            </div>
+
+            <!-- Total Pemasukan & Pengeluaran -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-income-container rounded-md p-3.5 flex flex-col gap-1">
+                <span class="font-body text-label-sm text-on-income-container" data-design-text-token="label-sm">Total Pemasukan</span>
+                <span id="summary-income" class="font-mono text-title-md text-income tabular-nums" data-design-text-token="title-md">Rp 0</span>
+              </div>
+
+              <div class="rounded-md border border-expense-container bg-expense-container/30 p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-body text-label-sm text-light-on-surface">Limit Pengeluaran Harian</span>
+                  <span class="block font-mono text-mono-sm text-light-on-surface-variant">Tetapkan batas harianmu</span>
+                </div>
+                <input id="daily-expense-limit" type="number" min="0" step="1000" value="150000" class="w-28 rounded-md border border-light-outline-variant bg-white px-3 py-2 text-right font-mono text-mono-md tabular-nums">
+              </div>
+              <div class="bg-expense-container rounded-md p-3.5 flex flex-col gap-1">
+                <span class="font-body text-label-sm text-on-expense-container" data-design-text-token="label-sm">Total Pengeluaran</span>
+                <span id="summary-expense" class="font-mono text-title-md text-expense tabular-nums" data-design-text-token="title-md">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-3.5">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Catat Pemasukan / Pengeluaran</h3>
+            <form id="finance-form" class="flex flex-col gap-3.5">
+              <!-- Jenis Transaksi -->
+              <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-light-surface-container-high border border-light-outline-variant">
+                <button type="button" data-tx-type="income" class="tx-type-btn py-2 px-3 rounded-full text-label-lg font-body text-light-on-surface-variant transition-colors duration-state-change">
+                  Pemasukan
+                </button>
+                <button type="button" data-tx-type="expense" class="tx-type-btn py-2 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg shadow-sm transition-colors duration-state-change">
+                  Pengeluaran
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">Nominal (Rp)</span>
+                  <input id="tx-amount" type="number" min="1" step="1" required placeholder="45000" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">Tanggal</span>
+                  <input id="tx-date" type="date" required value="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">Keterangan</span>
+                <input id="tx-note" type="text" required placeholder="Contoh: Es kopi susu &amp; makan siang" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              </label>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body hover:opacity-90 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                <span class="text-label-lg" data-design-text-token="label-lg">Catat Transaksi</span>
+              </button>
+            </form>
+            </div>
+
+            <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-3">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Transaksi Terakhir</h3>
+              <ul id="tx-list" class="flex flex-col divide-y divide-light-outline-variant">
+              <li class="py-3 flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Es kopi susu &amp; roti bakar</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
+                </div>
+                <span class="font-mono text-mono-md text-expense tabular-nums shrink-0" data-design-text-token="mono-md">- Rp 45.000</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Fee desain proyek freelance</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
+                </div>
+                <span class="font-mono text-mono-md text-income tabular-nums shrink-0" data-design-text-token="mono-md">+ Rp 1.500.000</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Belanja kebutuhan rumah</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
+                </div>
+                <span class="font-mono text-mono-md text-expense tabular-nums shrink-0" data-design-text-token="mono-md">- Rp 310.000</span>
+              </li>
+              </ul>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Pop-up Pengingat Jam 21:00 WIB -->
+  <div id="reminder-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-ink/40" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+    <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 max-w-md w-full flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">notifications_active</span>
+          <h3 id="reminder-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pengingat Craft</h3>
+        </div>
+        <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">21:00 WIB</span>
+      </header>
+      <p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">
+        Waktunya mengisi diary Craft hari ini! Luangkan beberapa menit untuk mencatat cerita dan keuanganmu.
+      </p>
+      <footer class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-close-reminder" type="button" class="px-4 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="text-label-lg" data-design-text-token="label-lg">Nanti Saja</span>
+        </button>
+        <button id="btn-write-now" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body hover:opacity-90 transition-colors duration-state-change">
+          <span class="text-label-lg" data-design-text-token="label-lg">Tulis Sekarang</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  
+
+
+
+  <?php require __DIR__ . '/../../komponen/footer-credit.php'; ?>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+<script src="/stitch_personal_diary_finance_tracker/aset/js/diary-keuangan.js"></script>
+</body>
+</html>

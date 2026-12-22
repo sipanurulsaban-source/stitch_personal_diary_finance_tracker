@@ -1,0 +1,98 @@
+<body class="craft-main-background overflow-x-hidden text-light-on-surface font-body min-h-[884px] pb-24 md:pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <h1 class="font-headline text-title-lg text-light-on-surface">Pengaturan</h1>
+      <article class="craft-white-card rounded-lg p-4 flex flex-col gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">notifications_active</span>
+          <h2 class="font-headline text-title-md text-light-on-surface">Pengingat Harian</h2>
+        </div>
+        <form id="m-reminder-form" class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-md bg-light-surface-container">
+            <span class="font-body text-body-md text-light-on-secondary-container">Aktifkan Pengingat Otomatis</span>
+            <input id="m-reminder-active" type="checkbox" checked aria-label="Aktifkan pengingat otomatis" class="w-5 h-5 rounded text-light-primary">
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Jam Pengingat</span>
+            <input id="m-reminder-time" type="time" value="21:00" class="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md tabular-nums">
+            <span id="m-reminder-time-label" class="font-mono text-mono-sm text-light-on-surface-variant">21:00 / 09:00 PM (Malam)</span>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Bunyi Notifikasi</span>
+            <select id="m-reminder-sound" class="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md">
+              <option value="lonceng lembut" selected>Lonceng Lembut</option>
+              <option value="senyap">Senyap (Pop-up saja)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Pesan Pengingat</span>
+            <input id="m-reminder-message" type="text" maxlength="255" value="Waktunya mengisi diary Craft hari ini!" class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <div id="m-reminder-feedback" class="hidden"></div>
+          <button id="m-reminder-test" type="button" class="w-full py-2.5 px-4 rounded-full border border-light-outline-variant bg-white text-light-on-surface font-body text-label-lg">Tes Notifikasi &amp; Bunyi</button>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">Simpan Pengaturan</button>
+        </form>
+      </article>
+
+      <article class="craft-white-card rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-light-on-surface">Edit Akun</h2>
+        <form id="m-account-form" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Nama</span>
+            <input id="m-account-name" type="text" maxlength="100" required class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Username</span>
+            <input id="m-account-username" type="text" maxlength="50" required class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Email</span>
+            <input id="m-account-email" type="email" maxlength="150" required class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <p class="border-t border-light-outline-variant pt-3 font-body text-label-lg text-light-on-surface">Ganti Password <span class="text-light-on-surface-variant">(opsional)</span></p>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Password Lama</span>
+            <input id="m-account-old-password" type="password" autocomplete="current-password" class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Password Baru</span>
+            <input id="m-account-new-password" type="password" minlength="6" autocomplete="new-password" class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Konfirmasi Password Baru</span>
+            <input id="m-account-confirm-password" type="password" minlength="6" autocomplete="new-password" class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          </label>
+          <div id="m-account-message" class="hidden"></div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">Simpan Profil</button>
+        </form>
+      </article>
+
+      <article class="craft-white-card rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-light-on-surface">Label (#tag) Favorit</h2>
+        <div id="m-tag-list" class="flex flex-wrap gap-2"></div>
+        <form id="m-tag-form" class="flex items-center gap-2">
+          <input id="m-tag-input" type="text" maxlength="50" placeholder="Tambah label" class="min-w-0 flex-1 rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          <button type="submit" class="rounded-full bg-light-primary px-3 py-2 text-light-on-primary text-label-sm">Tambah</button>
+        </form>
+        <div id="m-tag-feedback" class="hidden"></div>
+      </article>
+
+      <article class="craft-white-card rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface">Koleksi Pemantik Ide</h2>
+          <span id="m-prompt-count" class="font-mono text-mono-sm text-light-on-surface-variant">0 pertanyaan</span>
+        </div>
+        <ul id="m-prompt-list" class="flex max-h-60 flex-col divide-y divide-light-outline-variant text-body-md text-light-on-surface-variant"></ul>
+        <form id="m-prompt-form" class="flex flex-col gap-2">
+          <input id="m-prompt-input" type="text" maxlength="255" placeholder="Tambahkan pertanyaan refleksi..." class="rounded-md border border-light-outline-variant px-3 py-2 text-body-md">
+          <button type="submit" class="rounded-full bg-light-secondary-container px-4 py-2 text-light-on-secondary-container text-label-sm">Tambah Pemantik Ide</button>
+        </form>
+        <div id="m-prompt-feedback" class="hidden"></div>
+      </article>
+    </main>
+  </div>
+  <script src="/stitch_personal_diary_finance_tracker/aset/js/craft-pengaturan.js"></script>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+</body>
+</html>

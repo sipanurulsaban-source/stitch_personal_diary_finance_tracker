@@ -1,0 +1,71 @@
+<body class="craft-main-background overflow-x-hidden text-light-on-surface font-body min-h-[884px] pb-24 md:pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pt-1">
+        <h1 class="font-headline text-title-lg text-light-on-surface">Rekap Keuangan</h1>
+        <span class="font-headline text-title-md text-light-on-surface"><?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('F Y')) ?></span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6 transaksi</span>
+      </div>
+
+      <article class="craft-white-card rounded-lg p-4 flex flex-col gap-1">
+        <span class="font-body text-label-sm text-light-on-secondary-container">Sisa Saldo</span>
+        <span id="m-recap-balance" class="font-mono text-display-lg-mobile text-light-on-secondary-container tabular-nums" data-design-text-token="display-lg-mobile">Rp 0</span>
+      </article>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <article class="craft-white-card rounded-lg p-3.5 flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-on-income-container">Pemasukan</span>
+          <span id="m-recap-income" class="font-mono text-title-md text-income tabular-nums">Rp 0</span>
+        </article>
+        <article class="craft-white-card rounded-lg p-3.5 flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-on-expense-container">Pengeluaran</span>
+          <span id="m-recap-expense" class="font-mono text-title-md text-expense tabular-nums">Rp 0</span>
+        </article>
+      </div>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-light-on-surface">Riwayat Bulan Ini</h2>
+        <ul class="template-mobile-recap-list flex flex-col divide-y divide-light-outline-variant">
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface">Es kopi susu &amp; roti bakar</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <span class="font-mono text-mono-md text-expense tabular-nums shrink-0">- Rp 45.000</span>
+          </li>
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface">Fee desain proyek freelance</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <span class="font-mono text-mono-md text-income tabular-nums shrink-0">+ Rp 1.500.000</span>
+          </li>
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface">Belanja kebutuhan rumah</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <span class="font-mono text-mono-md text-expense tabular-nums shrink-0">- Rp 310.000</span>
+          </li>
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface">Langganan internet &amp; listrik</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <span class="font-mono text-mono-md text-expense tabular-nums shrink-0">- Rp 800.000</span>
+          </li>
+          <li class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface">Gaji bulanan awal Desember</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <span class="font-mono text-mono-md text-income tabular-nums shrink-0">+ Rp 2.000.000</span>
+          </li>
+        </ul>
+      </article>
+    </main>
+  </div>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+</body>
+</html>

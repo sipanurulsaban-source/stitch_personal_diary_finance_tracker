@@ -1,0 +1,148 @@
+<body class="craft-main-background overflow-x-hidden pb-24 md:pb-8 text-light-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <?php require __DIR__ . '/../../komponen/sidebar-desktop.php'; ?>
+  <div class="craft-desktop-shell min-h-[1024px] flex flex-col md:pt-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="craft-settings-main flex-1 w-full px-6 pb-8 flex flex-col gap-6" style="padding-top:32px;">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Pengaturan &amp; Pengingat</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Atur jadwal notifikasi browser, daftar label tagar, dan koleksi pemantik ide.</p>
+        <div id="settings-tabs" class="mt-4 flex flex-wrap gap-2" aria-label="Filter pengaturan">
+          <button type="button" data-settings-filter="all" class="settings-filter px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg" aria-pressed="true">Semua</button>
+          <button type="button" data-settings-filter="account" class="settings-filter px-4 py-2 rounded-full border border-light-outline-variant bg-white text-light-on-surface font-body text-label-lg" aria-pressed="false">Edit Profil</button>
+          <button type="button" data-settings-filter="reminder" class="settings-filter px-4 py-2 rounded-full border border-light-outline-variant bg-white text-light-on-surface font-body text-label-lg" aria-pressed="false">Pengingat Harian</button>
+          <button type="button" data-settings-filter="collection" class="settings-filter px-4 py-2 rounded-full border border-light-outline-variant bg-white text-light-on-surface font-body text-label-lg" aria-pressed="false">Tag &amp; Pemantik Ide</button>
+        </div>
+      </div>
+
+      <div class="craft-settings-grid grid w-full grid-cols-1 gap-6 items-start">
+        <div class="flex w-full min-w-0 flex-col gap-6">
+          <!-- Edit Akun -->
+          <article data-settings-section="account" class="craft-white-card rounded-lg p-6 flex flex-col gap-4">
+            <header class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">person</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Edit Akun</h3>
+            </header>
+            <form id="account-form" class="flex flex-col gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-sm text-light-on-surface">Nama</span>
+                  <input id="account-name" type="text" maxlength="100" required class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-sm text-light-on-surface">Username</span>
+                  <input id="account-username" type="text" maxlength="50" required class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+                </label>
+              </div>
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-on-surface">Email</span>
+                <input id="account-email" type="email" maxlength="150" required class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+              </label>
+              <div class="border-t border-light-outline-variant pt-3 flex flex-col gap-3">
+                <p class="font-body text-label-lg text-light-on-surface">Ganti Password <span class="text-light-on-surface-variant">(opsional)</span></p>
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-sm text-light-on-surface">Password Lama</span>
+                  <input id="account-old-password" type="password" autocomplete="current-password" class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1">
+                    <span class="font-body text-label-sm text-light-on-surface">Password Baru</span>
+                    <input id="account-new-password" type="password" minlength="6" autocomplete="new-password" class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+                  </label>
+                  <label class="flex flex-col gap-1">
+                    <span class="font-body text-label-sm text-light-on-surface">Konfirmasi Password Baru</span>
+                    <input id="account-confirm-password" type="password" minlength="6" autocomplete="new-password" class="rounded-md border border-light-outline-variant px-3.5 py-2.5 text-body-md">
+                  </label>
+                </div>
+              </div>
+              <div id="account-message" class="hidden"></div>
+              <button type="submit" class="self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                Simpan Profil
+              </button>
+            </form>
+          </article>
+
+          <!-- Pengingat Jam 21:00 -->
+          <article data-settings-section="reminder" class="craft-white-card rounded-lg p-6 flex flex-col gap-5">
+          <header class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">notifications_active</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pengingat Harian (Browser)</h3>
+          </header>
+          <form id="reminder-form" class="flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4 p-4 rounded-md bg-light-surface-container">
+              <div>
+                <p class="font-body text-title-md text-light-on-secondary-container">Aktifkan Pengingat Otomatis</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Tetap berjalan di latar belakang selama browser/aplikasi diizinkan mengirim notifikasi.</p>
+              </div>
+              <input id="reminder-active" type="checkbox" checked aria-label="Aktifkan pengingat otomatis" class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface">Jam Pengingat</span>
+                <input id="reminder-time" type="time" value="21:00" class="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums">
+                <span id="reminder-time-label" class="font-mono text-mono-sm text-light-on-surface-variant">21:00 / 09:00 PM (Malam)</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface">Bunyi Notifikasi</span>
+                <select id="reminder-sound" class="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md">
+                  <option value="lonceng lembut" selected>Lonceng Lembut</option>
+                  <option value="senyap">Senyap (Pop-up saja)</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-body text-label-lg text-light-on-surface">Pesan Pengingat</span>
+              <input id="reminder-message" type="text" maxlength="255" value="Waktunya mengisi diary Craft hari ini!" class="rounded-md border border-light-outline-variant px-4 py-2.5 text-body-md text-light-on-surface">
+            </label>
+            <div id="reminder-feedback" class="hidden"></div>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button id="reminder-test" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-light-outline-variant bg-white text-light-on-surface font-body text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                Tes Notifikasi &amp; Bunyi
+              </button>
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                Simpan Pengaturan
+              </button>
+            </div>
+          </form>
+          </article>
+        </div>
+
+        <div class="flex w-full min-w-0 flex-col gap-6">
+          <article data-settings-section="collection" class="craft-white-card rounded-lg p-6 flex flex-col gap-4">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kelola Label (#tag) Favorit</h3>
+            <div id="tag-list" class="flex flex-wrap gap-2"></div>
+            <form id="tag-form" class="flex items-center gap-2">
+              <input id="tag-input" type="text" maxlength="50" placeholder="Tambah label, misal kerja" class="min-w-0 flex-1 rounded-md border border-light-outline-variant px-3.5 py-2 text-body-md">
+              <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-light-primary px-4 py-2 text-light-on-primary font-body text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                Tambah
+              </button>
+            </form>
+            <div id="tag-feedback" class="hidden"></div>
+          </article>
+
+          <article data-settings-section="collection" class="craft-white-card rounded-lg p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Koleksi Pemantik Ide</h3>
+              <span id="prompt-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 pertanyaan</span>
+            </div>
+            <ul id="prompt-list" class="flex max-h-72 flex-col divide-y divide-light-outline-variant overflow-y-auto text-body-md text-light-on-surface-variant"></ul>
+            <form id="prompt-form" class="flex items-center gap-2 border-t border-light-outline-variant pt-3">
+              <input id="prompt-input" type="text" maxlength="255" placeholder="Tambahkan pertanyaan refleksi..." class="min-w-0 flex-1 rounded-md border border-light-outline-variant px-3.5 py-2 text-body-md">
+              <button type="submit" class="rounded-full bg-light-secondary-container px-4 py-2 text-light-on-secondary-container font-body text-label-lg">Tambah Pemantik Ide</button>
+            </form>
+            <div id="prompt-feedback" class="hidden"></div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <?php require __DIR__ . '/../../komponen/footer-credit.php'; ?>
+  <script src="/stitch_personal_diary_finance_tracker/aset/js/craft-pengaturan.js"></script>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+</body>
+</html>

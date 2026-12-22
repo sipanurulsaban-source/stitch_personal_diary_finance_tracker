@@ -1,0 +1,73 @@
+<body class="craft-main-background overflow-x-hidden pb-24 md:pb-8 text-light-on-surface font-body min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <?php require __DIR__ . '/../../komponen/sidebar-desktop.php'; ?>
+  <div class="craft-desktop-shell min-h-screen flex flex-col md:pt-8">
+    <main class="w-full max-w-7xl mx-auto px-4 py-4 lg:px-8 lg:py-8 flex flex-col gap-6" style="padding-top:32px;">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Rekap Aktivitas</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Ringkasan habit dan penyelesaian To-Do List.</p>
+        </div>
+        <select id="activity-month-select" aria-label="Pilih bulan" class="rounded-full border border-light-outline-variant bg-white px-4 py-2 pr-9 pl-4 font-body text-label-lg text-light-on-surface" style="padding:8px 36px 8px 16px;">
+          <?php
+          $monthNamesActivity = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+          $currentActivityMonth = new DateTimeImmutable('first day of this month', new DateTimeZone('Asia/Jakarta'));
+          for ($i = 0; $i < 12; $i++) {
+              $monthDate = $currentActivityMonth->modify("-{$i} month");
+              $monthValue = $monthDate->format('Y-m');
+              $monthLabel = $monthNamesActivity[(int) $monthDate->format('n') - 1] . ' ' . $monthDate->format('Y');
+              echo '<option value="' . htmlspecialchars($monthValue) . '"' . ($i === 0 ? ' selected' : '') . '>' . htmlspecialchars($monthLabel) . '</option>';
+          }
+          ?>
+        </select>
+      </div>
+
+      <section class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <article class="craft-white-card rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Habit Aktif</span>
+          <strong id="activity-active-habits" class="font-mono text-headline-md text-light-on-surface">0</strong>
+        </article>
+        <article class="craft-white-card rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Streak Tertinggi</span>
+          <strong id="activity-highest-streak" class="font-mono text-headline-md text-light-on-surface">0 hari</strong>
+        </article>
+        <article class="craft-white-card rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Konsistensi Habit</span>
+          <strong id="activity-consistency" class="font-mono text-headline-md text-income">0%</strong>
+        </article>
+        <article class="craft-white-card rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-body text-label-sm text-light-on-surface-variant">To-Do Selesai</span>
+          <strong id="activity-todo-completed" class="font-mono text-headline-md text-light-on-surface">0</strong>
+        </article>
+      </section>
+
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-2 items-start">
+        <article class="craft-white-card rounded-lg p-5 flex flex-col gap-4">
+          <header>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Detail Habit</h2>
+            <p id="activity-period-label" class="font-body text-body-md text-light-on-surface-variant">Progres harian pada bulan yang dipilih.</p>
+          </header>
+          <form id="activity-habit-form" class="flex items-center gap-2 rounded-md border border-light-outline-variant p-2">
+            <input id="activity-habit-name" type="text" maxlength="100" required placeholder="+ Tambah Habit Baru" class="min-w-0 flex-1 rounded-md border-0 bg-transparent px-2 py-1.5 text-body-md outline-none">
+            <button type="submit" aria-label="Tambah habit baru" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </form>
+          <div id="activity-habit-list" class="flex flex-col gap-4"></div>
+        </article>
+
+        <article class="craft-white-card rounded-lg p-5 flex flex-col gap-4">
+          <header>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Riwayat To-Do List</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Tugas selesai dan belum selesai di bulan ini.</p>
+          </header>
+          <ul id="activity-todo-list" class="flex flex-col divide-y divide-light-outline-variant"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+  <?php require __DIR__ . '/../../komponen/footer-credit.php'; ?>
+  <script src="/stitch_personal_diary_finance_tracker/aset/js/rekap-aktivitas.js"></script>
+</body>
+</html>

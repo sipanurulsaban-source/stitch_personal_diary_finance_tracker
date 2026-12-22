@@ -1,0 +1,63 @@
+<body class="craft-main-background overflow-x-hidden text-light-on-surface font-body min-h-[884px] pb-24 md:pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <?php require __DIR__ . '/../../komponen/header-mobile.php'; ?>
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <a href="diary-keuangan.php" class="inline-flex items-center gap-1.5 text-light-on-surface font-body text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          Kembali
+        </a>
+        <h1 class="font-headline text-title-lg text-light-on-surface">Edit Cerita</h1>
+        <button id="m-delete-entry" type="button" aria-label="Hapus cerita" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-expense-container text-on-expense-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+        </button>
+      </div>
+      <article class="craft-white-card rounded-lg p-4 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">lightbulb</span>
+        <p class="font-headline text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Pencapaian kecil apa yang layak kamu rayakan malam ini?</p>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-3.5">
+        <form id="m-edit-form" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Judul Cerita</span>
+            <input id="m-edit-title" type="text" value="" class="w-full rounded-md border border-light-outline-variant px-3.5 py-2 text-body-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Tanggal</span>
+            <input id="m-edit-date" type="date" value="" class="w-full rounded-md border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-on-surface">Isi Tulisan</span>
+            <textarea id="m-edit-content" rows="6" class="w-full rounded-md border border-light-outline-variant px-3.5 py-2 text-body-md text-light-on-surface"></textarea>
+          </label>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-body text-label-sm text-light-on-surface">Label (#tag)</span>
+            <div id="m-edit-tags" class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">#kerja</span>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">#syukur</span>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+            Simpan Perubahan
+          </button>
+        </form>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface">Transaksi Tanggal Ini</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('j M Y')) ?></span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-t border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface">Es kopi susu &amp; roti bakar</span>
+          <span class="font-mono text-mono-md text-expense tabular-nums">- Rp 45.000</span>
+        </div>
+      </article>
+    </main>
+  </div>
+
+<script src="/stitch_personal_diary_finance_tracker/aset/js/detail-edit-diary.js"></script>
+  <?php require __DIR__ . '/../../komponen/navigasi-mobile.php'; ?>
+</body>
+</html>
